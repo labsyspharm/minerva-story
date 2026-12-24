@@ -41,12 +41,26 @@ npx http-server -p 8000
 
 Open browser to localhost:8000
 
-## Rebuilding minerva-browser
+## Try waypoint autoplay
 
-If you update the version of Minerva Browser in `package.json`, you will need to rebuild with webpack as shown below:
-```
-npm i
-npm run build
+Open the story sidebar and select **Autoplay**. The colorectal example moves
+from the introduction to **Multimodal Lensing** and then **Multimodal**. Set
+the number of seconds per view (1–600, default 5) and check **Loop** to
+repeat. The viewer allows up to three extra seconds for the image to settle.
+Use **Pause** or Escape to stop. Moving the image or choosing another
+waypoint also pauses the tour.
+
+## Updating the viewer
+
+The example loads the checked-in production bundle. To test a change from
+[minerva-browser](https://github.com/labsyspharm/minerva-browser), check out
+the two repositories side by side. From the minerva-story directory, run
+
+```bash
+(cd ../minerva-browser && pnpm install --frozen-lockfile && pnpm run build)
+cp ../minerva-browser/build/bundle.js minerva-browser-bundle.js
+cp ../minerva-browser/build/bundle.js.LICENSE.txt .
 ```
 
-Then you can run the local server with `npx http-server -p 8000` as normal.
+Reload the local server and check playback before committing the bundle and
+its license notices together.
